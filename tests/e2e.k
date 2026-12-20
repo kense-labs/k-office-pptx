@@ -11,5 +11,9 @@ fn main() {
 
     let empty = office_pptx::read_slides("<p:deck/>");
     assert(!empty.ok && empty.rc == 1);
+    assert(office_pptx::pptx_diagnostic(0) == "ok");
+    assert(office_pptx::pptx_diagnostic(1) == "empty_slide_deck");
+    assert(office_pptx::pptx_diagnostic(2) == "unsupported_pptx_extension");
+    assert(office_pptx::pptx_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
