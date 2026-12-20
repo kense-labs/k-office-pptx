@@ -1,7 +1,7 @@
 namespace office_pptx;
 
 import std;
-import .internal.core;
+import .internal.office_pptx_core;
 
 struct DeckSummary {
     ok:     bool = false,
@@ -21,11 +21,11 @@ fn read_slides(xml: const u8[:]) -> DeckSummary {
     var slides: i64 = 0;
     var shapes: i64 = 0;
     for i in 0..xml.len {
-        if core::match_at(xml, i, "<p:ext") {
+        if office_pptx_core::match_at(xml, i, "<p:ext") {
             return DeckSummary { ok: false, rc: 2, .. };
         }
-        if core::match_at(xml, i, "<p:sld") { slides += 1; }
-        if core::match_at(xml, i, "<p:sp") { shapes += 1; }
+        if office_pptx_core::match_at(xml, i, "<p:sld") { slides += 1; }
+        if office_pptx_core::match_at(xml, i, "<p:sp") { shapes += 1; }
     }
     if slides == 0 {
         return DeckSummary { ok: false, rc: 1, .. };
