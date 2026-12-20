@@ -1,6 +1,6 @@
 # k-office-pptx
 
-K1383 · 演示文稿交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1383 · 演示文稿交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 OOXML PPTX 演示文稿幻灯片清单解析器，统计有效幻灯片与图形占位符并在含不支持嵌入式动画时显式报错。
 
@@ -11,7 +11,7 @@ OOXML PPTX 演示文稿幻灯片清单解析器，统计有效幻灯片与图形
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import office_pptx;`：
 
 ```sh
-k add kense-labs/k-office-pptx --version "^0.1.0"
+k add kense-labs/k-office-pptx --version "^0.1.1"
 k lock
 k audit
 ```
