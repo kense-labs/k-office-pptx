@@ -10,14 +10,14 @@ struct DeckSummary {
     shapes: i64  = 0,
 }
 
-fn pptx_diagnostic(rc: i64) -> const u8[:] {
+inline fn pptx_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_slide_deck"; }
     if rc == 2 { return "unsupported_pptx_extension"; }
     return "unknown_error";
 }
 
-fn read_slides(xml: const u8[:]) -> DeckSummary {
+inline fn read_slides(xml: const u8[:]) -> DeckSummary {
     var slides: i64 = 0;
     var shapes: i64 = 0;
     for i in 0..xml.len {
